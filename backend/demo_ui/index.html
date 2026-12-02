@@ -7,7 +7,32 @@
     <link rel="stylesheet" href="/demo-assets/demo.css">
     <script type="module" src="/demo-assets/demo.js"></script>
   </head>
- <section style="margin-top: 2rem; padding: 1.25rem; border: 1px solid #d0d7de; border-radius: 10px; max-width: 680px;">
+ 
+  <body>
+    <main>
+      <header class="intro">
+        <a class="brand" href="/demo">HisaabAgent</a>
+        <h1>Try a sample bill</h1>
+        <p>Pick a scenario to see how HisaabAgent reads a bill, checks the math, and takes the next step.</p>
+      </header>
+
+      <section id="scenarios" class="scenario-grid" aria-label="Sample scenarios"></section>
+      <p id="status" class="status" role="status">Loading sample bills…</p>
+      <noscript><p>Enable JavaScript to run the sample bills.</p></noscript>
+
+      <section id="run" class="run-grid" aria-label="Scenario results" hidden>
+        <article class="panel" aria-labelledby="result-title">
+          <h2 id="result-title">Sample result</h2>
+          <div id="bill" class="bill" hidden></div>
+          <div id="result"></div>
+        </article>
+        <aside class="panel trace" aria-labelledby="trace-title">
+          <h2 id="trace-title">Agent trace</h2>
+          <ol id="trace"></ol>
+        </aside>
+      </section>
+    </main>
+    <section style="margin-top: 2rem; padding: 1.25rem; border: 1px solid #d0d7de; border-radius: 10px; max-width: 680px;">
   <h2 style="margin-top: 0;">Upload a Real Bill Photo</h2>
   <p style="margin-bottom: 0.75rem;">Supports JPEG, PNG, or WebP (LESCO, K-Electric, SNGPL).</p>
   <input id="bill-file" type="file" accept="image/jpeg,image/png,image/webp" />
@@ -51,29 +76,5 @@
     }
   });
 </script>
-  <body>
-    <main>
-      <header class="intro">
-        <a class="brand" href="/demo">HisaabAgent</a>
-        <h1>Try a sample bill</h1>
-        <p>Pick a scenario to see how HisaabAgent reads a bill, checks the math, and takes the next step.</p>
-      </header>
-
-      <section id="scenarios" class="scenario-grid" aria-label="Sample scenarios"></section>
-      <p id="status" class="status" role="status">Loading sample bills…</p>
-      <noscript><p>Enable JavaScript to run the sample bills.</p></noscript>
-
-      <section id="run" class="run-grid" aria-label="Scenario results" hidden>
-        <article class="panel" aria-labelledby="result-title">
-          <h2 id="result-title">Sample result</h2>
-          <div id="bill" class="bill" hidden></div>
-          <div id="result"></div>
-        </article>
-        <aside class="panel trace" aria-labelledby="trace-title">
-          <h2 id="trace-title">Agent trace</h2>
-          <ol id="trace"></ol>
-        </aside>
-      </section>
-    </main>
   </body>
 </html>
