@@ -7,6 +7,50 @@
     <link rel="stylesheet" href="/demo-assets/demo.css">
     <script type="module" src="/demo-assets/demo.js"></script>
   </head>
+ <section style="margin-top: 2rem; padding: 1.25rem; border: 1px solid #d0d7de; border-radius: 10px; max-width: 680px;">
+  <h2 style="margin-top: 0;">Upload a Real Bill Photo</h2>
+  <p style="margin-bottom: 0.75rem;">Supports JPEG, PNG, or WebP (LESCO, K-Electric, SNGPL).</p>
+  <input id="bill-file" type="file" accept="image/jpeg,image/png,image/webp" />
+  <button id="upload-btn" type="button" style="margin-left: 0.5rem; padding: 0.45rem 0.9rem; cursor: pointer;">
+    Analyze Bill
+  </button>
+  <p id="upload-status" style="margin-top: 0.75rem; font-weight: 600;"></p>
+  <pre id="upload-result" style="white-space: pre-wrap; background: #f6f8fa; padding: 0.75rem; border-radius: 6px; display: none;"></pre>
+</section>
+
+<script>
+  document.getElementById("upload-btn").addEventListener("click", async () => {
+    const fileInput = document.getElementById("bill-file");
+    const status = document.getElementById("upload-status");
+    const resultBox = document.getElementById("upload-result");
+
+    if (!fileInput.files.length) {
+      status.textContent = "Please choose a JPEG, PNG, or WebP image first.";
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    status.textContent = "Analyzing bill with AI...";
+    resultBox.style.display = "none";
+
+    try {
+      const res = await fetch("/api/analyze/image", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || "Upload failed");
+
+      status.textContent = "Analysis complete:";
+      resultBox.textContent =
+        `English: ${data.summary?.en || ""}\n\n` +
+        `Urdu: ${data.summary?.ur || ""}\n\n` +
+        JSON.stringify(data.bill, null, 2);
+      resultBox.style.display = "block";
+    } catch (err) {
+      status.textContent = `Error: ${err.message}`;
+    }
+  });
+</script>
   <body>
     <main>
       <header class="intro">
