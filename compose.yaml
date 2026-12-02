@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - '127.0.0.1:${HISAAB_PORT:-8000}:8000'
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      HISAAB_CORS_ORIGINS: ${HISAAB_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      HISAAB_VISION_MODEL: ${HISAAB_VISION_MODEL:-gpt-4.1-mini}
+      HISAAB_TRANSCRIPTION_MODEL: ${HISAAB_TRANSCRIPTION_MODEL:-gpt-4o-mini-transcribe}
+      HISAAB_SPEECH_MODEL: ${HISAAB_SPEECH_MODEL:-gpt-4o-mini-tts}
+      HISAAB_SPEECH_VOICE: ${HISAAB_SPEECH_VOICE:-alloy}
+    volumes:
+      - hisaab-data:/data
+
+volumes:
+  hisaab-data:

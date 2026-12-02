@@ -1,0 +1,26 @@
+{
+  "kind": "gas",
+  "providers": ["sngpl"],
+  "effective_date": "2025-07-01",
+  "notification": "OGRA-10-3(8)/2024",
+  "source": "https://ogra.org.pk/index.php/consumer-gas-prices",
+  "protected": [
+    {"up_to": "0.25", "rate": "200", "fixed": "600"},
+    {"up_to": "0.50", "rate": "250", "fixed": "600"},
+    {"up_to": "0.60", "rate": "300", "fixed": "600"},
+    {"up_to": "0.90", "rate": "350", "fixed": "600"}
+  ],
+  "unprotected": [
+    {"up_to": "0.25", "rate": "500", "fixed": "1500"},
+    {"up_to": "0.60", "rate": "850", "fixed": "1500"},
+    {"up_to": "1.00", "rate": "1250", "fixed": "1500"},
+    {"up_to": "1.50", "rate": "1450", "fixed": "1500"},
+    {"up_to": "2.00", "rate": "1900", "fixed": "3000"},
+    {"up_to": "3.00", "rate": "3300", "fixed": "3000"},
+    {"up_to": "4.00", "rate": "3800", "fixed": "3000"},
+    {"up_to": null, "rate": "4200", "fixed": "3000"}
+  ],
+  "meter_rent": "40",
+  "previous_slab_max_hm3": "4.00",
+  "mmbtu_divisor": "281.7385"
+}

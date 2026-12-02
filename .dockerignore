@@ -1,0 +1,8 @@
+**
+!backend/
+!backend/**
+!scripts/
+!scripts/start-backend.sh
+backend/data/
+backend/tests/
+backend/**/__pycache__/

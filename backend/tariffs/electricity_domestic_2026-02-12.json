@@ -1,0 +1,28 @@
+{
+  "kind": "electricity",
+  "providers": ["lesco", "ke"],
+  "effective_date": "2026-02-12",
+  "notification": "S.R.O. 279(I)/2026",
+  "source": "https://nepra.org.pk/tariff/Tariff/Notifications/2026/02%20Feb/S.R.O.%20279%281%292026%20dated%2012-02-2026.pdf",
+  "lifeline": [
+    {"up_to": "50", "rate": "3.95"},
+    {"up_to": "100", "rate": "7.74"}
+  ],
+  "protected": [
+    {"up_to": "100", "rate": "10.54", "fixed": "200"},
+    {"up_to": "200", "rate": "13.01", "fixed": "300"}
+  ],
+  "unprotected": [
+    {"up_to": "100", "rate": "22.44", "fixed": "275"},
+    {"up_to": "200", "rate": "28.91", "fixed": "300"},
+    {"up_to": "300", "rate": "33.10", "fixed": "350"},
+    {"up_to": "400", "rate": "36.46", "fixed": "400"},
+    {"up_to": "500", "rate": "38.95", "fixed": "500"},
+    {"up_to": "600", "rate": "40.22", "fixed": "675"},
+    {"up_to": "700", "rate": "41.85", "fixed": "675"},
+    {"up_to": null, "rate": "47.20", "fixed": "675"}
+  ],
+  "tou_peak_rate": "46.85",
+  "tou_off_peak_rate": "34.53",
+  "tou_fixed_per_kw": "675"
+}

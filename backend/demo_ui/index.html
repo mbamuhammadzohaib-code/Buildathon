@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try HisaabAgent</title>
+    <link rel="stylesheet" href="/demo-assets/demo.css">
+    <script type="module" src="/demo-assets/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <a class="brand" href="/demo">HisaabAgent</a>
+        <h1>Try a sample bill</h1>
+        <p>Pick a scenario to see how HisaabAgent reads a bill, checks the math, and takes the next step.</p>
+      </header>
+
+      <section id="scenarios" class="scenario-grid" aria-label="Sample scenarios"></section>
+      <p id="status" class="status" role="status">Loading sample bills…</p>
+      <noscript><p>Enable JavaScript to run the sample bills.</p></noscript>
+
+      <section id="run" class="run-grid" aria-label="Scenario results" hidden>
+        <article class="panel" aria-labelledby="result-title">
+          <h2 id="result-title">Sample result</h2>
+          <div id="bill" class="bill" hidden></div>
+          <div id="result"></div>
+        </article>
+        <aside class="panel trace" aria-labelledby="trace-title">
+          <h2 id="trace-title">Agent trace</h2>
+          <ol id="trace"></ol>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
